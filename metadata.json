@@ -1,0 +1,6 @@
+{
+  "name": "CutKit Studio",
+  "description": "All-in-one YouTuber production toolkit featuring file-to-ZIP archiving, thumbnail grabber, image compression, target file-size optimizer, dimension resizer, and cloud-synced creator presets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,448 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+
+/* ==========================================================================
+   SNAPTHUMB DESIGN SYSTEM TOKENS (Linear / Raycast / Vercel Inspired)
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+  /* Core Surfaces */
+  --bg: #0a0e13;
+  --bg-elevated: #0e141b;
+  --panel: #111820;
+  --panel2: #16202a;
+  --panel-hover: #1a2632;
+
+  /* Borders & Dividers */
+  --line: rgba(255, 255, 255, 0.085);
+  --line-strong: rgba(255, 255, 255, 0.16);
+
+  /* Typography Colors */
+  --text: #f8fafc;
+  --text-secondary: #e2e8f0;
+  --muted: #c2d0dc;
+
+  /* Teal & Cyan Primary Brand Accents */
+  --accent: #149e99;
+  --accent2: #2dd4bf;
+  --accent-soft: rgba(45, 212, 191, 0.12);
+  --accent-border: rgba(45, 212, 191, 0.36);
+
+  /* Semantic Status Colors */
+  --green: #34d399;
+  --amber: #fbbf24;
+  --coral: #f43f5e;
+
+  /* Radius & Shadows */
+  --radius-card: 16px;
+  --radius-inner: 12px;
+  --radius-control: 10px;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px -12px rgba(0, 0, 0, 0.55);
+  --shadow-elevated: 0 16px 40px -12px rgba(0, 0, 0, 0.65);
+
+  /* Font Stacks */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f8fa;
+  --bg-elevated: #ffffff;
+  --panel: #ffffff;
+  --panel2: #f0f4f7;
+  --panel-hover: #e7eef2;
+
+  --line: rgba(15, 23, 42, 0.09);
+  --line-strong: rgba(15, 23, 42, 0.18);
+
+  --text: #0f172a;
+  --text-secondary: #1e293b;
+  --muted: #3b4c5e;
+
+  --accent: #0d8280;
+  --accent2: #0f9b96;
+  --accent-soft: rgba(13, 130, 128, 0.09);
+  --accent-border: rgba(13, 130, 128, 0.32);
+
+  --green: #059669;
+  --amber: #d97706;
+  --coral: #e11d48;
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 6px 20px -10px rgba(15, 23, 42, 0.08);
+  --shadow-elevated: 0 14px 36px -12px rgba(15, 23, 42, 0.14);
+}
+
+/* Full-Website Color Theme Palettes */
+:root[data-color-theme="crimson"] {
+  --bg: #110a0d;
+  --bg-elevated: #170e12;
+  --panel: #1b1116;
+  --panel2: #24161d;
+  --panel-hover: #2d1b24;
+  --accent: #e11d48;
+  --accent2: #fb7185;
+  --accent-soft: rgba(251, 113, 133, 0.13);
+  --accent-border: rgba(251, 113, 133, 0.36);
+}
+:root[data-theme="light"][data-color-theme="crimson"] {
+  --bg: #fdf6f7;
+  --bg-elevated: #ffffff;
+  --panel: #ffffff;
+  --panel2: #f9ecef;
+  --panel-hover: #f3e0e4;
+  --accent: #be123c;
+  --accent2: #e11d48;
+  --accent-soft: rgba(225, 29, 72, 0.09);
+  --accent-border: rgba(225, 29, 72, 0.30);
+}
+
+:root[data-color-theme="indigo"] {
+  --bg: #090b15;
+  --bg-elevated: #0e1120;
+  --panel: #121629;
+  --panel2: #191f38;
+  --panel-hover: #212847;
+  --accent: #4f46e5;
+  --accent2: #818cf8;
+  --accent-soft: rgba(129, 140, 248, 0.13);
+  --accent-border: rgba(129, 140, 248, 0.38);
+}
+:root[data-theme="light"][data-color-theme="indigo"] {
+  --bg: #f6f7fd;
+  --bg-elevated: #ffffff;
+  --panel: #ffffff;
+  --panel2: #eef0fb;
+  --panel-hover: #e3e6f8;
+  --accent: #4338ca;
+  --accent2: #4f46e5;
+  --accent-soft: rgba(79, 70, 229, 0.09);
+  --accent-border: rgba(79, 70, 229, 0.30);
+}
+
+:root[data-color-theme="emerald"] {
+  --bg: #08110e;
+  --bg-elevated: #0c1814;
+  --panel: #10201a;
+  --panel2: #162b23;
+  --panel-hover: #1c362c;
+  --accent: #059669;
+  --accent2: #34d399;
+  --accent-soft: rgba(52, 211, 153, 0.12);
+  --accent-border: rgba(52, 211, 153, 0.36);
+}
+:root[data-theme="light"][data-color-theme="emerald"] {
+  --bg: #f3fbf7;
+  --bg-elevated: #ffffff;
+  --panel: #ffffff;
+  --panel2: #e7f6ee;
+  --panel-hover: #d8efe3;
+  --accent: #047857;
+  --accent2: #059669;
+  --accent-soft: rgba(5, 150, 105, 0.09);
+  --accent-border: rgba(5, 150, 105, 0.30);
+}
+
+:root[data-color-theme="amber"] {
+  --bg: #110d08;
+  --bg-elevated: #17120b;
+  --panel: #1d160e;
+  --panel2: #271e13;
+  --panel-hover: #322619;
+  --accent: #d97706;
+  --accent2: #fbbf24;
+  --accent-soft: rgba(251, 191, 36, 0.12);
+  --accent-border: rgba(251, 191, 36, 0.36);
+}
+:root[data-theme="light"][data-color-theme="amber"] {
+  --bg: #fdf9f2;
+  --bg-elevated: #ffffff;
+  --panel: #ffffff;
+  --panel2: #f9f0e1;
+  --panel-hover: #f3e4cc;
+  --accent: #b45309;
+  --accent2: #d97706;
+  --accent-soft: rgba(217, 119, 6, 0.09);
+  --accent-border: rgba(217, 119, 6, 0.30);
+}
+
+:root[data-color-theme="ocean"] {
+  --bg: #080e18;
+  --bg-elevated: #0c1423;
+  --panel: #101b2e;
+  --panel2: #16243d;
+  --panel-hover: #1d2f4f;
+  --accent: #2563eb;
+  --accent2: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.13);
+  --accent-border: rgba(96, 165, 250, 0.38);
+}
+:root[data-theme="light"][data-color-theme="ocean"] {
+  --bg: #f4f8ff;
+  --bg-elevated: #ffffff;
+  --panel: #ffffff;
+  --panel2: #eaf1fe;
+  --panel-hover: #dce7fc;
+  --accent: #1d4ed8;
+  --accent2: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.09);
+  --accent-border: rgba(37, 99, 235, 0.30);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  max-width: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image: radial-gradient(
+    ellipse 80% 45% at 50% -10%,
+    color-mix(in srgb, var(--accent) 16%, transparent),
+    transparent 70%
+  );
+  background-repeat: no-repeat;
+  color: var(--text);
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+:root[data-theme="light"] body {
+  background-image: radial-gradient(
+    ellipse 80% 45% at 50% -10%,
+    color-mix(in srgb, var(--accent) 10%, transparent),
+    transparent 70%
+  );
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+code, pre, .font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer base {
+  small,
+  label,
+  caption,
+  figcaption {
+    font-weight: 700;
+  }
+}
+
+.text-xs:not(.font-extrabold):not(.font-mono),
+.text-\[11px\]:not(.font-extrabold),
+.text-\[10px\]:not(.font-extrabold) {
+  font-weight: 700;
+}
+
+.text-xs.font-mono:not(.font-extrabold) {
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   SURFACE & CONTROL PRIMITIVES
+   ========================================================================== */
+.snap-card {
+  background-color: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.snap-card-interactive {
+  background-color: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.snap-card-interactive:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-elevated);
+}
+
+.snap-card-interactive:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.snap-card-inner {
+  background-color: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-inner);
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.snap-input {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: var(--radius-control);
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.snap-input::placeholder {
+  color: var(--muted);
+  opacity: 0.92;
+}
+
+.snap-input:hover:not(:focus):not(:disabled) {
+  border-color: var(--line-strong);
+}
+
+.snap-input:focus {
+  outline: none;
+  border-color: var(--accent2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent2) 18%, transparent);
+}
+
+.snap-primary-btn {
+  background-color: var(--accent);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border-radius: var(--radius-control);
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 10px -4px color-mix(in srgb, var(--accent) 55%, transparent);
+  transition: background-color 150ms ease, transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 150ms ease, opacity 150ms ease;
+}
+
+.snap-primary-btn:hover:not(:disabled) {
+  background-color: var(--accent2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 4px 16px -4px color-mix(in srgb, var(--accent2) 55%, transparent);
+}
+
+.snap-primary-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.snap-primary-btn:focus-visible,
+.snap-secondary-btn:focus-visible {
+  outline: 2px solid var(--accent2);
+  outline-offset: 2px;
+}
+
+.snap-secondary-btn {
+  background-color: var(--panel2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: var(--radius-control);
+  font-weight: 600;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.snap-secondary-btn:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  background-color: var(--panel-hover);
+}
+
+.snap-secondary-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* ==========================================================================
+   MICRO-INTERACTIONS & PAGE/MODAL TRANSITIONS
+   ========================================================================== */
+@keyframes snapFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes snapPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes snapFloatSoft {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes snapModalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.985) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes snapBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.snap-page-enter {
+  animation: snapFadeUp 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.snap-pop-enter {
+  animation: snapPopIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.snap-float-soft {
+  animation: snapFloatSoft 4.2s ease-in-out infinite;
+}
+
+.snap-modal-enter {
+  animation: snapModalIn 190ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.snap-backdrop-enter {
+  animation: snapBackdropIn 160ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
